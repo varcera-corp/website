@@ -7,6 +7,7 @@
 - Restaurants: takes reservations (name, party size, date and time), reads the booking back and waits for the caller's confirmation before booking, and respects the restaurant's opening hours.
 - Healthcare: matches callers to the right doctor and books appointments against live availability.
 - When it does not know something (for example allergen details), it does not guess: it takes the caller's name and number so the owner can call back.
+- Takeout and delivery orders go directly into the restaurant's POS system (Toast, Square, Clover, or Petpooja and UrbanPiper in India).
 - Gives owners call records, transcripts, notes and nightly summaries.
 
 ## Links
