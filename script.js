@@ -83,6 +83,7 @@ function initActiveNavLink() {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 const id = entry.target.getAttribute('id');
+                if (![...navLinks].some(link => link.getAttribute('href') === `#${id}`)) return;
                 navLinks.forEach(link => {
                     link.classList.remove('active');
                     if (link.getAttribute('href') === `#${id}`) {
