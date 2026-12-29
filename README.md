@@ -19,6 +19,8 @@ The static website for [varcera.in](https://varcera.in/), hosted on GitHub Pages
 
 The demo recordings are expected in `sunayi/audio/` (`sunayi-demo-*.mp3`). Keep that folder when deploying.
 
+Fonts are self-hosted in `fonts/`; pages load `logo-128.webp` and `icon-96.png`.
+
 ## Deploying to GitHub Pages
 
 ### Option 1: Deploy from main branch

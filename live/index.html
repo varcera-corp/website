@@ -3,25 +3,32 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/png" sizes="512x512" href="../icon-512.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../icon-96.png">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Talk to Sunayi, Varcera's AI voice receptionist for any business that takes calls. This live demo is a restaurant example.">
   <title>Talk to Sunayi | Varcera</title>
   <link rel="canonical" href="https://varcera.in/live/">
+  <link rel="preconnect" href="https://voicecat.up.railway.app">
+  <link rel="preload" href="../fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="../script.js" defer></script>
   <style>
     html, body { height: 100%; overflow: hidden; }
-    .live-frame { position: fixed; top: 73px; left: 0; width: 100%; height: calc(100vh - 73px); height: calc(100dvh - 73px); border: 0; background: var(--bg-primary); }
+    .live-frame { position: fixed; top: 73px; left: 0; width: 100%; height: calc(100vh - 73px); height: calc(100dvh - 73px); border: 0; background: transparent; z-index: 1; }
+    .live-loading { position: fixed; top: 73px; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 1.5rem; text-align: center; }
+    .live-loading::before { content: ""; width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--border-color); border-top-color: var(--color-primary); animation: spin 0.8s linear infinite; }
+    .live-fallback { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 2; text-align: center; opacity: 0; visibility: hidden; animation: show 0s 6s forwards; }
+    .live-fallback a { display: inline-block; padding: 0.6rem 1rem; background: var(--bg-tertiary); border-radius: 999px; color: var(--color-primary-dark); text-decoration: underline; }
+    @keyframes spin { to { transform: rotate(1turn); } }
+    @keyframes show { to { opacity: 1; visibility: visible; } }
   </style>
 </head>
 <body>
     <header class="header">
         <nav class="nav container">
             <a href="../" class="logo">
-                <img class="logo-icon" src="../varcera-logo.jpg" alt="">
+                <img class="logo-icon" src="../logo-128.webp" width="42" height="42" alt="">
                 <span class="logo-text">Varcera</span>
             </a>
             <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
@@ -39,7 +46,10 @@
             </ul>
         </nav>
     </header>
-  <iframe class="live-frame" src="https://voicecat.up.railway.app/live?embed=1&theme=light" title="Sunayi live voice demo" allow="microphone; autoplay"></iframe>
-  <script src="../script.js"></script>
+  <main>
+    <div class="live-loading" role="status"><p>Connecting to Sunayi&hellip;</p></div>
+    <p class="live-fallback"><a href="https://voicecat.up.railway.app/live?theme=light" target="_blank" rel="noopener">Slow to load? Open the demo in a new tab</a></p>
+  <iframe class="live-frame" onload="document.querySelectorAll('.live-loading, .live-fallback').forEach(function (e) { e.remove(); })" src="https://voicecat.up.railway.app/live?embed=1&theme=light" title="Sunayi live voice demo" allow="microphone; autoplay"></iframe>
+  </main>
 </body>
 </html>

@@ -8,7 +8,27 @@ document.addEventListener('DOMContentLoaded', () => {
     initActiveNavLink();
     initFormHandling();
     initScrollAnimations();
+    initLiveDemoWarmup();
 });
+
+/**
+ * Open the connection to the live demo host as soon as someone reaches for a demo link.
+ */
+function initLiveDemoWarmup() {
+    const links = document.querySelectorAll('a[href$="live/"]');
+    let warmed = false;
+    const warm = () => {
+        if (warmed) return;
+        warmed = true;
+        const hint = document.createElement('link');
+        hint.rel = 'preconnect';
+        hint.href = 'https://voicecat.up.railway.app';
+        document.head.appendChild(hint);
+    };
+    links.forEach(link => ['pointerenter', 'touchstart', 'focus'].forEach(type =>
+        link.addEventListener(type, warm, { passive: true })
+    ));
+}
 
 /**
  * Mobile Navigation Toggle
@@ -85,9 +105,9 @@ function initActiveNavLink() {
 }
 
 /**
- * Form Handling — submits to Formspree via fetch so the page never reloads.
+ * Form Handling: submits to Formspree via fetch so the page never reloads.
  * Requires the form's `action` attribute in index.html to be set to a real
- * Formspree endpoint (https://formspree.io/f/xxxxxxxx) — see README.
+ * Formspree endpoint (https://formspree.io/f/xxxxxxxx); see README.
  */
 const LEAD_ENDPOINT = 'https://voicecat.up.railway.app/api/contact';
 
@@ -149,7 +169,7 @@ function initFormHandling() {
             const accepted = (r) => r.status === 'fulfilled' && r.value.ok;
 
             if (accepted(viaEmail) || accepted(viaServer)) {
-                statusEl.textContent = "Message sent — we'll be in touch soon.";
+                statusEl.textContent = "Message sent. We'll be in touch soon.";
                 statusEl.className = 'form-status success';
                 contactForm.reset();
             } else {
@@ -177,12 +197,14 @@ function initFormHandling() {
  */
 function initScrollAnimations() {
     const animatedElements = document.querySelectorAll(
-        '.service-card, .portfolio-item, .about-text, .about-visual'
+        '.service-card, .about-text'
     );
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const observerOptions = {
         root: null,
-        rootMargin: '0px 0px -100px 0px',
+        rootMargin: '0px 0px -40px 0px',
         threshold: 0.1
     };
 
@@ -199,7 +221,7 @@ function initScrollAnimations() {
     animatedElements.forEach((el, index) => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(30px)';
-        el.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+        el.style.transition = `opacity 0.4s ease ${(index % 3) * 0.08}s, transform 0.4s ease ${(index % 3) * 0.08}s`;
         // Drop the inline styles once revealed, so the stagger delay does not slow hover effects.
         el.addEventListener('transitionend', function done(e) {
             if (e.target !== el || e.propertyName !== 'transform' || el.style.opacity !== '1') return;
@@ -221,4 +243,4 @@ window.addEventListener('scroll', () => {
     } else {
         header.style.boxShadow = '';
     }
-});
+}, { passive: true });

@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="icon-96.png">
     <meta name="description" content="Varcera's voice AI, Sunayi, answers calls for any business that takes them: restaurants, clinics, hotels, insurance and more. Call CRM and management, with POS integration for restaurants.">
     <title>Varcera | Voice AI for Any Business That Takes Calls</title>
     <link rel="canonical" href="https://varcera.in/">
+    <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="script.js" defer></script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -48,7 +48,7 @@
     <header class="header">
         <nav class="nav container">
             <a href="#" class="logo">
-                <img class="logo-icon" src="varcera-logo.jpg" alt="">
+                <img class="logo-icon" src="logo-128.webp" width="42" height="42" alt="">
                 <span class="logo-text">Varcera</span>
             </a>
             <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
@@ -77,9 +77,9 @@
                     Never Miss Another <span class="highlight">Call</span>
                 </h1>
                 <p class="hero-description">
-                    Sunayi, Varcera's voice AI, answers your phone around the clock and gives you
-                    call CRM and management, with POS integration for restaurants. Made for restaurants, clinics,
-                    hotels, insurance and any other business that can't afford a missed call.
+                    Sunayi, our voice AI, answers every call, day or night, for restaurants, clinics,
+                    hotels, insurance and any business that takes calls. You get call CRM and
+                    management, plus POS integration for restaurants.
                 </p>
                 <div class="hero-buttons">
                     <a href="#contact" class="btn btn-primary">Book a Demo</a>
@@ -101,9 +101,7 @@
             <div class="section-header">
                 <span class="section-label">What We Do</span>
                 <h2 class="section-title">Our AI Solutions</h2>
-                <p class="section-description">
-                    Voice AI and automation for businesses that live and die by the phone. Restaurants, clinics, hotels and insurance are a few examples; the possibilities are open-ended.
-                </p>
+                <p class="section-description">Restaurants, clinics, hotels and insurance are examples. The possibilities are open-ended.</p>
             </div>
             <div class="services-grid">
                 <article class="service-card">
@@ -113,7 +111,7 @@
                         </svg>
                     </div>
                     <h3>AI Voice Receptionist</h3>
-                    <p>Answers every call instantly, handles common questions from your own business info, and takes a detailed message for anything it can't resolve — no caller ever hits silence or voicemail.</p>
+                    <p>Answers instantly from your business info and takes a detailed message for anything it can't resolve. No silence, no voicemail.</p>
                 </article>
                 <article class="service-card">
                     <div class="service-icon">
@@ -125,7 +123,7 @@
                         </svg>
                     </div>
                     <h3>Call CRM &amp; Management</h3>
-                    <p>Every call lands on your dashboard with its topic, outcome, recording and transcript. Bookings are logged and follow-ups are flagged, so you can manage your calls in one place.</p>
+                    <p>Every call lands on your dashboard with topic, outcome, recording and transcript. Bookings are logged and follow-ups flagged.</p>
                 </article>
                 <article class="service-card">
                     <div class="service-icon">
@@ -145,7 +143,7 @@
                         </svg>
                     </div>
                     <h3>Clinics: Appointment Scheduling</h3>
-                    <p>Matches patients to the right doctor by symptom, checks real-time calendar availability, and books confirmed appointments — without a receptionist on the line.</p>
+                    <p>Matches patients to the right doctor by symptom, checks real-time calendar availability, and books confirmed appointments without a receptionist on the line.</p>
                 </article>
                 <article class="service-card">
                     <div class="service-icon">
@@ -155,7 +153,7 @@
                         </svg>
                     </div>
                     <h3>Nightly Owner Summaries</h3>
-                    <p>Every night, the AI calls you back with a spoken summary of everything it handled and everything that needs your attention — a manager's report, on autopilot.</p>
+                    <p>Every night, the AI calls you with a spoken summary of what it handled and what needs your attention.</p>
                 </article>
                 <article class="service-card">
                     <div class="service-icon">
@@ -169,7 +167,7 @@
                         </svg>
                     </div>
                     <h3>Custom Workflow Automation</h3>
-                    <p>Beyond voice — we build the automation backend: call routing, interaction logging, calendar sync, and integrations with the tools you already run your business on.</p>
+                    <p>Beyond voice: call routing, interaction logging, calendar sync, and integrations with the tools you already use.</p>
                 </article>
             </div>
         </div>
@@ -183,19 +181,10 @@
                     <span class="section-label">About Us</span>
                     <h2 class="section-title">Built for Businesses That Live on the Phone</h2>
                     <p>
-                        Varcera builds AI voice agents and automation systems for any business that
-                        takes calls, such as restaurants, clinics, hotels and insurance. We started
-                        because we watched local restaurants lose real customers to a phone that
-                        just rang and rang. Our AI answers instead — accurately, politely, and
-                        every single time.
-                    </p>
-                    <p>
-                        What we build isn't a chatbot bolted onto a website. It's a voice agent
-                        that picks up the phone, holds an actual conversation, takes the
-                        booking or appointment, and hands off to a real person the
-                        moment it's needed. Every agent is built around your real hours, menu or
-                        services, and staff — and every conversation is logged so nothing falls
-                        through the cracks.
+                        Varcera builds AI voice agents and automation for any business that takes calls.
+                        We started after watching local restaurants lose customers to a phone that just
+                        rang and rang. Every agent is built around your real hours, menu or services and
+                        staff, hands off to a real person when needed, and logs every conversation.
                     </p>
                 </div>
             </div>
@@ -208,10 +197,7 @@
                 <div class="contact-info">
                     <span class="section-label">Get In Touch</span>
                     <h2 class="section-title">Let's Build Your AI Receptionist</h2>
-                    <p>
-                        Tell us about your business and we'll show you exactly how an AI voice
-                        agent would work for your calls.
-                    </p>
+                    <p>Tell us about your business and we'll show you how it would handle your calls.</p>
                     <div class="contact-details">
                         <div class="contact-item">
                             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -232,11 +218,11 @@
                     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
                     <div class="form-group">
                         <label for="name">Name</label>
-                        <input type="text" id="name" name="name" required placeholder="Your name">
+                        <input type="text" id="name" name="name" autocomplete="name" required placeholder="Your name">
                     </div>
                     <div class="form-group">
                         <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required placeholder="your@email.com">
+                        <input type="email" id="email" name="email" autocomplete="email" required placeholder="your@email.com">
                     </div>
                     <div class="form-group">
                         <label for="subject">Subject</label>
@@ -257,32 +243,17 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <a href="#" class="logo">
-                        <img class="logo-icon" src="varcera-logo.jpg" alt="">
-                        <span class="logo-text">Varcera</span>
-                    </a>
-                    <p>AI voice agents and automation for any business that takes calls — built to make sure you never miss a call again.</p>
-                </div>
-                <div class="footer-column">
-                    <h4>Company</h4>
-                    <ul>
-                        <li><a href="#about">About Us</a></li>
-                        <li><a href="#services">Solutions</a></li>
-                        <li><a href="sunayi/">Sunayi</a></li>
-                        <li><a href="privacy/">Privacy</a></li>
-                        <li><a href="terms/">Terms</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-            </div>
+            <ul class="footer-links">
+                <li><a href="sunayi/">Sunayi</a></li>
+                <li><a href="live/">Live demo</a></li>
+                <li><a href="privacy/">Privacy</a></li>
+                <li><a href="terms/">Terms</a></li>
+            </ul>
             <div class="footer-bottom">
                 <p>&copy; 2026 Varcera. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
-    <script src="script.js"></script>
 </body>
 </html>

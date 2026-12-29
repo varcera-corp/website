@@ -33,7 +33,7 @@
 
     /* Spacing */
     --container-max: 1200px;
-    --section-padding: 4rem;
+    --section-padding: 2.75rem;
 
     /* Transitions */
     --transition-fast: 150ms ease;
@@ -47,6 +47,11 @@
     --radius-xl: 1rem;
     --radius-full: 9999px;
 }
+
+/* Self-hosted variable fonts (SIL OFL, see fonts/OFL.txt). inter-rupee holds that one glyph. */
+@font-face { font-family: 'Inter'; font-weight: 100 900; font-display: swap; src: url(fonts/inter.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Inter'; font-weight: 100 900; font-display: swap; src: url(fonts/inter-rupee.woff2) format('woff2'); unicode-range: U+20B9; }
+@font-face { font-family: 'Sora'; font-weight: 100 800; font-display: swap; src: url(fonts/sora.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 /* ===================================
    Reset & Base Styles
@@ -152,7 +157,7 @@ p {
 .section-header {
     text-align: center;
     max-width: 600px;
-    margin: 0 auto 4rem;
+    margin: 0 auto 1.75rem;
 }
 
 .section-title {
@@ -235,11 +240,8 @@ p {
 }
 
 .logo-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 42px;
+    height: 42px;
     object-fit: cover;
     background: #000;
     border-radius: 50%;
@@ -291,8 +293,8 @@ p {
    Hero Section
    =================================== */
 .hero {
-    padding-top: 140px;
-    padding-bottom: 100px;
+    padding-top: 112px;
+    padding-bottom: 48px;
     background-color: var(--bg-primary);
     overflow: hidden;
 }
@@ -318,17 +320,17 @@ p {
     background-color: var(--bg-tertiary);
     padding: 0.4rem 0.9rem;
     border-radius: var(--radius-full);
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
 }
 
 .hero-title {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
 }
 
 .hero-description {
     font-size: 1.25rem;
     color: var(--text-secondary);
-    margin-bottom: 2.5rem;
+    margin-bottom: 1.5rem;
 }
 
 .hero-buttons {
@@ -396,12 +398,12 @@ p {
 .services-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 2rem;
+    gap: 1.25rem;
 }
 
 .service-card {
     background-color: var(--bg-card);
-    padding: 2rem;
+    padding: 1.5rem;
     border-radius: var(--radius-xl);
     border: 1px solid var(--border-color);
     transition: all var(--transition-base);
@@ -417,12 +419,12 @@ p {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 56px;
-    height: 56px;
+    width: 48px;
+    height: 48px;
     background: var(--color-primary);
     color: white;
     border-radius: var(--radius-lg);
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
 }
 
 .service-card h3 {
@@ -452,95 +454,8 @@ p {
 }
 
 .about-text p {
-    margin-bottom: 1.5rem;
     font-size: 1.0625rem;
     line-height: 1.8;
-}
-
-.about-visual {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.about-image {
-    position: relative;
-}
-
-.image-placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 400px;
-    height: 400px;
-    background: var(--color-primary);
-    border-radius: var(--radius-xl);
-    color: white;
-}
-
-/* ===================================
-   Portfolio Section
-   =================================== */
-.portfolio {
-    background-color: var(--bg-secondary);
-}
-
-.portfolio-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 2rem;
-}
-
-.portfolio-item {
-    background-color: var(--bg-card);
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    border: 1px solid var(--border-color);
-    transition: all var(--transition-base);
-}
-
-.portfolio-item:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
-}
-
-.portfolio-image {
-    aspect-ratio: 16/9;
-    overflow: hidden;
-}
-
-.portfolio-placeholder {
-    width: 100%;
-    height: 100%;
-    background: var(--color-primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: white;
-    font-weight: 600;
-    font-size: 1.125rem;
-    padding: 1rem;
-}
-
-.portfolio-info {
-    padding: 1.5rem;
-}
-
-.portfolio-info h3 {
-    margin-bottom: 0.25rem;
-}
-
-.portfolio-info p {
-    font-size: 0.875rem;
-    color: var(--text-muted);
-}
-
-.portfolio-info p.portfolio-detail {
-    margin-top: 0.75rem;
-    font-size: 0.9375rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
 }
 
 /* ===================================
@@ -553,7 +468,7 @@ p {
 .contact-wrapper {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 4rem;
+    gap: 2.5rem;
     align-items: start;
 }
 
@@ -564,7 +479,7 @@ p {
 
 .contact-info p {
     font-size: 1.0625rem;
-    margin-bottom: 2rem;
+    margin-bottom: 1.25rem;
 }
 
 .contact-details {
@@ -646,6 +561,11 @@ p {
     min-height: 1.2em;
 }
 
+.form-status:empty {
+    margin: 0;
+    min-height: 0;
+}
+
 .form-status.success { color: var(--color-primary-dark); }
 .form-status.error { color: #b91c1c; }
 
@@ -654,55 +574,30 @@ p {
    =================================== */
 .footer {
     background-color: var(--bg-secondary);
-    padding: 4rem 0 2rem;
+    padding: 1.5rem 0;
     border-top: 1px solid var(--border-color);
 }
 
-.footer-content {
-    display: grid;
-    grid-template-columns: 1.6fr 1fr;
-    gap: 3rem;
-    margin-bottom: 3rem;
-}
-
-.footer-brand {
-    max-width: 320px;
-}
-
-.footer-brand .logo {
-    margin-bottom: 1rem;
-}
-
-.footer-brand p {
-    font-size: 0.9375rem;
-    color: var(--text-muted);
-}
-
-.footer-column h4 {
-    font-size: 0.9375rem;
-    font-weight: 600;
-    margin-bottom: 1.25rem;
-}
-
-.footer-column ul {
+.footer-links {
     display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-}
-
-.footer-column a {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 1.5rem;
+    margin-bottom: 0.75rem;
     font-size: 0.9375rem;
-    color: var(--text-muted);
-    transition: color var(--transition-fast);
 }
 
-.footer-column a:hover {
+.footer-links a {
+    display: inline-block;
+    padding: 0.25rem 0;
+    color: var(--text-muted);
+}
+
+.footer-links a:hover {
     color: var(--color-primary);
 }
 
 .footer-bottom {
-    padding-top: 2rem;
-    border-top: 1px solid var(--border-color);
     text-align: center;
 }
 
@@ -729,14 +624,8 @@ p {
         justify-content: center;
     }
 
-    .waveform {
-        max-width: 300px;
-        height: 220px;
-        margin: 0 auto;
-    }
-
-    .about-content {
-        grid-template-columns: 1fr;
+    .hero-visual {
+        display: none;
     }
 
     .about-text .section-label,
@@ -754,15 +643,6 @@ p {
         display: block;
     }
 
-    .about-visual {
-        order: -1;
-    }
-
-    .image-placeholder {
-        width: 300px;
-        height: 300px;
-    }
-
     .contact-wrapper {
         grid-template-columns: 1fr;
     }
@@ -777,24 +657,6 @@ p {
     }
 
     .contact-details {
-        align-items: center;
-    }
-
-    .footer-content {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 2.5rem;
-    }
-
-    .footer-brand {
-        max-width: 100%;
-    }
-
-    .footer-brand .logo {
-        justify-content: center;
-    }
-
-    .footer-column ul {
         align-items: center;
     }
 }
@@ -823,10 +685,19 @@ p {
         pointer-events: auto;
     }
 
-    .nav-link {
+    .nav-menu li {
         width: 100%;
-        padding: 0.875rem 1rem;
+    }
+
+    .nav-link {
+        display: block;
+        padding: 0.7rem 1rem;
         text-align: center;
+    }
+
+    .nav-menu .nav-link-new {
+        display: flex;
+        justify-content: center;
     }
 
     .nav-toggle {
@@ -848,12 +719,12 @@ p {
 
 @media (max-width: 768px) {
     :root {
-        --section-padding: 3rem;
+        --section-padding: 2rem;
     }
 
     .hero {
-        padding-top: 120px;
-        padding-bottom: 60px;
+        padding-top: 96px;
+        padding-bottom: 32px;
     }
 
     .hero-description {
@@ -861,10 +732,6 @@ p {
     }
 
     .services-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .portfolio-grid {
         grid-template-columns: 1fr;
     }
 
@@ -906,5 +773,9 @@ p {
     line-height: 1.4;
 }
 
-.logo-icon { width: 42px; height: 42px; }
 .footer-bottom a { color: var(--color-primary); font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .waveform span { animation: none; }
+}
