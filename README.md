@@ -1,24 +1,23 @@
-# Varcera - Digital & Technology Services
+# Varcera - Voice AI for Businesses That Take Calls
 
-A modern, elegant static website for Varcera that can be hosted on GitHub Pages.
+The static website for [varcera.in](https://varcera.in/), hosted on GitHub Pages. Varcera's voice AI, Sunayi, is for any business that takes calls (restaurants, clinics, hotels and insurance are examples), with call CRM and management, and POS integration for restaurants.
 
 ## Features
 
-- **System Theme Support**: Automatically adapts to user's system light/dark preference
-- **Manual Theme Toggle**: Users can override system preference
-- **Responsive Design**: Works on all devices (desktop, tablet, mobile)
-- **Smooth Animations**: Subtle scroll animations and hover effects
-- **Modern UI**: Clean, professional design with gradient accents
-- **Accessible**: Semantic HTML, aria labels, and keyboard navigation
+- Light-only green and white design
+- Responsive layout with a mobile menu
+- Scroll animations and hover effects
+- Semantic HTML and ARIA labels
 
-## Sections
+## Pages
 
-- Hero with animated graphics
-- Services showcase
-- About with statistics
-- Portfolio/Projects gallery
-- Contact form
-- Footer with social links
+- `index.html`: hero, solutions, about, contact form
+- `sunayi/`: features, dashboard, restaurant example recordings and pricing
+- `live/`: embedded live voice demo
+- `privacy/`, `terms/`
+- `llms.txt`, `sitemap.xml`, `robots.txt`
+
+The demo recordings are expected in `sunayi/audio/` (`sunayi-demo-*.mp3`). Keep that folder when deploying.
 
 ## Deploying to GitHub Pages
 
@@ -56,23 +55,17 @@ npx serve
 Edit CSS custom properties in `styles.css`:
 ```css
 :root {
-    --color-primary: #6366f1;
-    --color-secondary: #0ea5e9;
+    --color-primary: #0F6E4F;
+    --color-primary-dark: #0B5A40;
     /* ... */
 }
 ```
 
 ### Content
-Edit `index.html` to update:
-- Company information
-- Services offered
-- Portfolio projects
-- Contact details
+Each page is a plain HTML file. When prices or features change, also update the JSON-LD in `index.html` and `llms.txt`.
 
 ### Contact Form
-The contact form currently shows a success message on submit. To make it functional:
-- Use a service like [Formspree](https://formspree.io/) or [Netlify Forms](https://www.netlify.com/products/forms/)
-- Add your form endpoint to the form action
+`script.js` sends each message to Formspree (the form's `action` in `index.html`) and to the backend in `LEAD_ENDPOINT`. It counts as sent if either one accepts it.
 
 ## Browser Support
 

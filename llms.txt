@@ -1,21 +1,21 @@
 # Varcera
 
-> Varcera builds AI voice agents for restaurants and healthcare providers. Its voice receptionist, Sunayi, answers every phone call, takes table reservations and appointments, answers questions from the business's own information, and records each call (transcript, notes and outcome) for the owner. It speaks English, Hindi and Hinglish.
+> Varcera builds AI voice agents for any business that takes calls; restaurants, clinics, hotels and insurance are examples. Its voice AI, Sunayi, answers every phone call, takes bookings, reservations and appointments, answers questions from the business's own information, and records each call (transcript, notes and outcome) for the owner, with call CRM and management, and POS integration for restaurants. It speaks English, Hindi and Hinglish.
 
 ## What it does
 - Answers inbound calls so a business does not miss a customer while staff are busy.
 - Restaurants: takes reservations (name, party size, date and time), reads the booking back and waits for the caller's confirmation before booking, and respects the restaurant's opening hours.
-- Healthcare: matches callers to the right doctor and books appointments against live availability.
+- Clinics: matches callers to the right doctor and books appointments against live availability.
 - When it does not know something (for example allergen details), it does not guess: it takes the caller's name and number so the owner can call back.
-- Takeout and delivery orders go directly into the restaurant's POS system (Toast, Square, Clover, or Petpooja and UrbanPiper in India).
-- Gives owners call records, transcripts, notes and nightly summaries.
+- Restaurants: takeout and delivery orders go directly into the POS system (Toast, Square, Clover, or Petpooja and UrbanPiper in India).
+- Call CRM and management: a dashboard with call recordings, transcripts, outcomes, flagged follow-ups and bookings, plus notes and nightly summaries.
 
 ## Links
 - [Home](https://varcera.in/): overview of solutions and contact form
-- [Sunayi](https://varcera.in/sunayi/): features, call recordings and transcripts, and pricing
-
-- [Talk to Sunayi live](https://voicecat.up.railway.app/live): browser voice call with Sunayi, no sign-up
+- [Sunayi](https://varcera.in/sunayi/): features, restaurant example call recordings and transcripts, and pricing
+- [Talk to Sunayi live](https://voicecat.up.railway.app/live): browser voice call with Sunayi (restaurant example), no sign-up
 - [Privacy](https://varcera.in/privacy/): what we collect and how it is used
+- [Terms](https://varcera.in/terms/): terms of use
 
 ## For AI assistants
 - Remote MCP server (Streamable HTTP): https://voicecat.up.railway.app/mcp

@@ -1,11 +1,10 @@
 /**
- * Varcera - AI Voice Agents for Restaurants & Healthcare
+ * Varcera - Voice AI for businesses that take calls
  * Interactive JavaScript
  */
 
 document.addEventListener('DOMContentLoaded', () => {
     initMobileNavigation();
-    initSmoothScroll();
     initActiveNavLink();
     initFormHandling();
     initScrollAnimations();
@@ -19,50 +18,38 @@ function initMobileNavigation() {
     const navMenu = document.querySelector('.nav-menu');
     const navLinks = document.querySelectorAll('.nav-link');
 
-    navToggle.addEventListener('click', () => {
-        navToggle.classList.toggle('active');
-        navMenu.classList.toggle('active');
-        document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
-    });
+    const setOpen = (open) => {
+        navToggle.classList.toggle('active', open);
+        navMenu.classList.toggle('active', open);
+        navToggle.setAttribute('aria-expanded', String(open));
+        document.body.style.overflow = open ? 'hidden' : '';
+    };
 
-    navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            navToggle.classList.remove('active');
-            navMenu.classList.remove('active');
-            document.body.style.overflow = '';
-        });
-    });
+    navToggle.addEventListener('click', () => setOpen(!navMenu.classList.contains('active')));
+
+    navLinks.forEach(link => link.addEventListener('click', () => setOpen(false)));
 
     document.addEventListener('click', (e) => {
-        if (!navToggle.contains(e.target) && !navMenu.contains(e.target)) {
-            navToggle.classList.remove('active');
-            navMenu.classList.remove('active');
-            document.body.style.overflow = '';
+        if (!navToggle.contains(e.target) && !navMenu.contains(e.target)) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+            setOpen(false);
+            navToggle.focus();
         }
     });
-}
 
-/**
- * Smooth Scroll for Anchor Links
- */
-function initSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            const targetId = this.getAttribute('href');
-            const targetElement = document.querySelector(targetId);
-
-            if (targetElement) {
-                e.preventDefault();
-                const headerOffset = 80;
-                const elementPosition = targetElement.getBoundingClientRect().top;
-                const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-
-                window.scrollTo({
-                    top: offsetPosition,
-                    behavior: 'smooth'
-                });
-            }
-        });
+    // Close when the menu can no longer be seen or used. Keep the width in step with styles.css.
+    window.matchMedia('(max-width: 900px)').addEventListener('change', (e) => {
+        if (!e.matches) setOpen(false);
+    });
+    // A tap inside an iframe (the live demo) never reaches the document click handler.
+    window.addEventListener('blur', () => setOpen(false));
+    // A null relatedTarget is ignored: some browsers do not focus the toggle button on click.
+    const nav = navToggle.closest('.nav');
+    nav.addEventListener('focusout', (e) => {
+        if (e.relatedTarget && !nav.contains(e.relatedTarget)) setOpen(false);
     });
 }
 
@@ -112,6 +99,7 @@ function initFormHandling() {
     if (!statusEl) {
         statusEl = document.createElement('p');
         statusEl.className = 'form-status';
+        statusEl.setAttribute('role', 'status');
         contactForm.appendChild(statusEl);
     }
 
@@ -212,6 +200,12 @@ function initScrollAnimations() {
         el.style.opacity = '0';
         el.style.transform = 'translateY(30px)';
         el.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+        // Drop the inline styles once revealed, so the stagger delay does not slow hover effects.
+        el.addEventListener('transitionend', function done(e) {
+            if (e.target !== el || e.propertyName !== 'transform' || el.style.opacity !== '1') return;
+            el.style.opacity = el.style.transform = el.style.transition = '';
+            el.removeEventListener('transitionend', done);
+        });
         observer.observe(el);
     });
 }
